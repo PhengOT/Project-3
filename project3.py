@@ -30,7 +30,7 @@ class PlayerInventory:
     """
 
     def __init__(self, swag, stars):
-        for key, val in swag.items():
+        for key, val in swag.items():           #Player inventory content is unknown, initialization of instance variables is done from passed variable
             setattr(self, key, val)
 
         self.stars = stars
@@ -78,10 +78,7 @@ class GameOfFate(PlayerInventory):
         """
         Creates and shuffles a standard 52-card deck.
         """
-        suits = [
-            'Hearts', 'Diamonds',
-            'Clubs', 'Spades'
-        ]
+        suits = ['Hearts', 'Diamonds','Clubs', 'Spades']
 
         self.shuffled = [(rank, suit) for suit in suits for rank in self.ranks]
 
@@ -164,6 +161,15 @@ class GameOfFate(PlayerInventory):
                     print("The house wins the round.")
 
         else:
+            if hasattr(self, "knife"):
+                print("Congratulations, we're playing five finger fillet (the knife game)")
+                n = random.randint(0,10)
+                if n < 5:
+                    print("Congratulations, you win the first round, you win a star")
+                    self.stars += 1
+                else:
+                    print("Sorry you hit a finger, you loose a star")
+                    self.stars -= 1
             print(
                 "I wish things had turned out better "
                 "for you, sorry old chap"
@@ -173,17 +179,29 @@ class GameOfFate(PlayerInventory):
 
 _print_line_start = True
 
-def print(*args, sep=" ", end="\n", file=None, flush=False):
-    """Print each character once, with a timestamp on each output line."""
+def print(*args, sep=" ", end="\n", file=None, flush=False) -> None:
+    """
+    Prints text as if it were being typed with a timestamp on each output line.
+    
+    """
     global _print_line_start
+    
     message = (" " if sep is None else sep).join(str(arg) for arg in args)
+    
     message += "\n" if end is None else end
+    
     for character in message:
+    
         if _print_line_start:
+    
             builtins.print(datetime.now().strftime("[%H:%M:%S] "),
+    
                            end="", file=file, flush=True)
+    
         builtins.print(character, end="", file=file, flush=True)
+    
         _print_line_start = character == "\n"
+    
         time.sleep(0.02)
 
 
@@ -223,7 +241,7 @@ def print_health(health: int) -> None: #defines a function named print_health wi
 
         for _ in range(5-health):
 
-            print(" ",end = "")
+            print("   ",end = "")
 
     print("]")
 
