@@ -204,6 +204,13 @@ def print(*args, sep=" ", end="\n", file=None, flush=False) -> None:
     
         time.sleep(0.02)
 
+# these use ANSI codes to printing text in different colours
+def prRed(s): print("\033[91m {}\033[00m".format(s))
+def prGreen(s): print("\033[32m {}\033[00m".format(s))
+def prYellow(s): print("\033[93m {}\033[00m".format(s))
+
+# 256 colours are needed for orange, so this one is adjusted
+def prOrange(s): print("\033[38;5;209m {}\033[00m".format(s))
 
 stars = 5
 
@@ -504,17 +511,17 @@ def main():
 
         print("As you walk, the Orange Joker appears out from a burst of orange glitter.")
 
-        print("'Hello young traveler! You must be here to find the missing card in this suit! Unluckily for you, I have kidnapped them! Bahahahaha! I have a joke for you.'")
+        prOrange("'Hello young traveler! You must be here to find the missing card in this suit! Unluckily for you, I have kidnapped them! Bahahahaha! I have a joke for you.'")
 
-        print("'Why did the king go to the doctor? Because he was feeling a little flushed!'")
+        prOrange("'Why did the king go to the doctor? Because he was feeling a little flushed!'")
 
-        print("'He's also feeling scared as his fate rests in your hands.'")
+        prOrange("'He's also feeling scared as his fate rests in your hands.'")
 
         # the Orange Joker runs away and the Green Joker explains the first challenge
 
-        print("The Orange Joker runs away, and the Green Joker appears out of thin air.\n'My friend, in order to escape you must finish all of the challenges ahead, starting off by freeing the King of Hearts\nwho is locked behind his door. To free him you must answer a question.'")
+        prGreen("The Orange Joker runs away, and the Green Joker appears out of thin air.\n'My friend, in order to escape you must finish all of the challenges ahead, starting off by freeing the King of Hearts\nwho is locked behind his door. To free him you must answer a question.'")
 
-        print("'How many planets are there?(including pluto)'")
+        prGreen("'How many planets are there?(including pluto)'")
 
         # a correct answer gives the player a star and sets the King of Hearts free
 
@@ -550,7 +557,7 @@ def main():
 
         else: # an incorrect answer costs the player one star but the king is still freed
 
-            print("Incorrect. You lose a star. If you have any extra life in your inventory it will be deducted")
+            prRed("Incorrect. You lose a star. If you have any extra life in your inventory it will be deducted")
 
             print("Even though you failed to answer the question, the Green Joker somehow sets the King of Hearts free.")
 
@@ -584,19 +591,19 @@ def main():
 
         print("The Orange Joker appears out of nowhere from a burst of orange glitter.")
 
-        print("'Hello young traveler! You must be here to find the missing card in this suit!'")
+        prOrange("'Hello young traveler! You must be here to find the missing card in this suit!'")
 
-        print("'Unluckily for you, I have kidnapped them! Bahahahaha! I have a joke for you.'")
+        prOrange("'Unluckily for you, I have kidnapped them! Bahahahaha! I have a joke for you.'")
 
-        print("'Why did the king go to the doctor? Because he was feeling a little flushed!'")
+        prOrange("'Why did the king go to the doctor? Because he was feeling a little flushed!'")
 
-        print("'He's also feeling scared as his fate rests in your hands.'")
+        prOrange("'He's also feeling scared as his fate rests in your hands.'")
 
         print("The Orange Joker runs away, and the Green Joker appears out of thin air")
 
-        print("My friend, in order to escape you must finish all of the challenges ahead\nstarting off by freeing the King of Hearts who is locked behind his door.\nTo free him you must answer a question.'")
+        prGreen("My friend, in order to escape you must finish all of the challenges ahead\nstarting off by freeing the King of Hearts who is locked behind his door.\nTo free him you must answer a question.'")
 
-        print("'How many planets are there (including pluto)?'")
+        prGreen("'How many planets are there (including pluto)?'")
 
         user_input8 = ""
 
@@ -630,7 +637,7 @@ def main():
 
         else: # an incorrect answer costs the player one star but the king is still freed
 
-            print("Incorrect. You lose a star.")
+            prREd("Incorrect. You lose a star.")
 
             print("Even though you failed to answer the question, the Green Joker somehow sets the King of Hearts free.")
 
@@ -663,7 +670,8 @@ def main():
 
     if user_input6 == 1: # user chose red
 
-        print("As you enter the red portal the Orange Joker appears and says, “Welcome! In order to proceed and unlock this door you must solve this riddle.")
+        print("As you enter the red portal the Orange Joker appears and says:") 
+        prOrange("Welcome! In order to proceed and unlock this door you must solve this riddle.")
 
         print("What has hearts but not an organ? [1] A deck of cards or [2] the Green Joker)")
 
@@ -692,7 +700,8 @@ def main():
 
         elif user_input10 == 2:
 
-            print("Booooooo! You have failed to save the Seven of Spades! You lose a star.")
+            print("Booooooo! You have failed to save the Seven of Spades!")
+            prRed("You lose a star.")
 
             stars -= 1
 
@@ -720,9 +729,11 @@ def main():
 
         print_health(stars)
 
-        print("Yay you picked green! You gain a star if you lost one earlier.")
+        print("Yay you picked green!")
+        prYellow("You gain a star if you lost one earlier.")
 
-        print("As you enter the green portal, the Orange Joker appears and says, “Riddle me this, what have I got in my pocket?")
+        print("As you enter the green portal, the Orange Joker appears and says:")
+        prOrange("Riddle me this, what have I got in my pocket?")
 
         print("[1] The One Ring or [2] Chocolate")
 
@@ -749,13 +760,14 @@ def main():
 
             print("Congratulations! You have saved the Ace of Spades!")
 
-            print("Luck is on your side, maybe it will help you")
+            prYellow("Luck is on your side, maybe it will help you")
 
             user_inventory = apples(user_inventory)
 
         elif user_input10 == 2:
 
-            print("Booooooo! You have failed to save the Ace of Spades! You lose all your stars.")
+            print("Booooooo! You have failed to save the Ace of Spades!")
+            prRed("You lose all your stars.")
 
             stars = 0
 
@@ -788,7 +800,8 @@ def main():
 
         print("The Three of Diamonds is suspended in mid-air. To get her down, you must answer the Orange Joker's question.")
 
-        print("The Orange Joker pops up and asks 'Who is the red capped Italian man who jumps for mushrooms?'")
+        print("The Orange Joker pops up and asks:")
+        prOrange("'Who is the red capped Italian man who jumps for mushrooms?'")
 
         print("[1] Mario [2] Luigi")
 
@@ -813,7 +826,8 @@ def main():
 
         if user_input == 1:
 
-            print("Correct! You have saved the Three of Diamonds! You gain one star!")
+            print("Correct! You have saved the Three of Diamonds!")
+            prYellow("You gain one star!")
 
             stars += 1
 
@@ -823,7 +837,8 @@ def main():
 
         elif user_input == 2:
 
-            print("You didn't save the Three of Diamonds. You lose all five stars.")
+            print("You didn't save the Three of Diamonds.")
+            prRed("You lose all five stars.")
 
             stars = 0
 
@@ -856,7 +871,8 @@ def main():
 
         if user_input == 1:
 
-            print("Correct! You have saved the Eight of Diamonds! They are thankful for your help, and reward you with two stars!")
+            print("Correct! You have saved the Eight of Diamonds!")
+            prYellow("They are thankful for your help, and reward you with two stars!")
 
             stars += 2
 
@@ -864,7 +880,8 @@ def main():
 
         elif user_input == 2:
 
-            print("You are unable to save the Eight of Diamonds. You lose two stars.")
+            print("You are unable to save the Eight of Diamonds.") 
+            prRed("You lose two stars.")
 
             stars -= 2
 
@@ -872,7 +889,7 @@ def main():
 
     # End of game here, shows stars
 
-    print("Congrats! You saved all of the suits. Luckily, the Clubs were completely unharmed. You are free to go. ")
+    prYellow("Congrats! You saved all of the suits. Luckily, the Clubs were completely unharmed. You are free to go. ")
 
     print("Here are your remaining stars:")
 
